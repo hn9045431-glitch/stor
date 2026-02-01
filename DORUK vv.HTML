@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mohamed Hnach Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* Animated Name */
+.header {
+    text-align: center;
+    padding: 40px 10px;
+}
+
+.header h1 {
+    font-size: 3em;
+    background: linear-gradient(90deg, #22c55e, #38bdf8, #facc15);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 5s infinite linear;
+}
+
+@keyframes glow {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+.section {
+    padding: 30px;
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #020617;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,.6);
+    transition: transform .3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card .info {
+    padding: 15px;
+}
+
+.price {
+    color: #22c55e;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.whatsapp {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Mohamed Hnach Store</h1>
+    <p>Best Products – Best Prices</p>
+</div>
+
+<div id="store"></div>
+
+<script>
+const whatsapp = "https://wa.me/212624421294";
+
+const categories = [
+    {name:"Shoes", count:20, img:"shoes", base:40},
+    {name:"Food", count:30, img:"food", base:5},
+    {name:"Phones", count:30, img:"smartphone", base:150},
+    {name:"Smart Watches", count:30, img:"smartwatch", base:60},
+    {name:"Cars", count:30, img:"car", base:8000},
+    {name:"Houses", count:30, img:"house", base:30000},
+    {name:"Vegetables", count:30, img:"vegetables", base:2},
+    {name:"Covers", count:30, img:"phone case", base:8},
+    {name:"Headphones", count:30, img:"headphones", base:25},
+    {name:"Perfumes", count:30, img:"perfume", base:20}
+];
+
+const store = document.getElementById("store");
+
+categories.forEach(cat => {
+    const section = document.createElement("div");
+    section.className = "section";
+    section.innerHTML = `<h2>${cat.name}</h2><div class="products"></div>`;
+    const products = section.querySelector(".products");
+
+    for(let i=1; i<=cat.count; i++){
+        const price = cat.base + Math.floor(Math.random()*cat.base);
+        products.innerHTML += `
+        <div class="card">
+            <img src="https://source.unsplash.com/400x300/?${cat.img}&sig=${i}">
+            <div class="info">
+                <h4>${cat.name} ${i}</h4>
+                <div class="price">${price} MAD</div>
+                <a class="whatsapp" href="${whatsapp}" target="_blank">
+                    Contact via WhatsApp
+                </a>
+            </div>
+        </div>`;
+    }
+
+    store.appendChild(section);
+});
+</script>
+
+</body>
+</html>
